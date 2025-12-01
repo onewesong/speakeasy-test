@@ -1,0 +1,37 @@
+speakeasyVersion: 1.665.0
+sources:
+    OpenAI API:
+        sourceNamespace: open-ai-api
+        sourceRevisionDigest: sha256:9f012ca858da82ad95ab6a2719196d394ab7b23cbd450e652cbe520820a0d5a1
+        sourceBlobDigest: sha256:96514d8c462f3d6cf12d4be2c327e3802aba5cfa66ad46c3e48ed0cae3b1f0c6
+        tags:
+            - latest
+            - 1.0.0
+targets:
+    omniedge:
+        source: OpenAI API
+        sourceNamespace: open-ai-api
+        sourceRevisionDigest: sha256:9f012ca858da82ad95ab6a2719196d394ab7b23cbd450e652cbe520820a0d5a1
+        sourceBlobDigest: sha256:96514d8c462f3d6cf12d4be2c327e3802aba5cfa66ad46c3e48ed0cae3b1f0c6
+        codeSamplesNamespace: open-ai-api-python-code-samples
+        codeSamplesRevisionDigest: sha256:f608a9e021665fddfe4886219e6569b427c827b75085d9fd4693e59f6315e381
+workflow:
+    workflowVersion: 1.0.0
+    speakeasyVersion: latest
+    sources:
+        OpenAI API:
+            inputs:
+                - location: ../openai.yaml
+            output: .speakeasy/out.openapi.yaml
+            registry:
+                location: registry.speakeasyapi.dev/omniedge/sdk/open-ai-api
+    targets:
+        omniedge:
+            target: python
+            source: OpenAI API
+            codeSamples:
+                registry:
+                    location: registry.speakeasyapi.dev/omniedge/sdk/open-ai-api-python-code-samples
+                labelOverride:
+                    fixedValue: Python (SDK)
+                blocking: false

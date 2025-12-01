@@ -1,0 +1,12 @@
+# ChatCompletionRequest
+
+
+## Fields
+
+| Field                                                                                  | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `model`                                                                                | *str*                                                                                  | :heavy_check_mark:                                                                     | 模型名称，例如 gpt-4o、gpt-4o-mini                                                             |
+| `messages`                                                                             | List[[models.ChatCompletionRequestMessage](../models/chatcompletionrequestmessage.md)] | :heavy_check_mark:                                                                     | 会话消息列表                                                                                 |
+| `temperature`                                                                          | *Optional[float]*                                                                      | :heavy_minus_sign:                                                                     | N/A                                                                                    |
+| `max_tokens`                                                                           | *OptionalNullable[int]*                                                                | :heavy_minus_sign:                                                                     | N/A                                                                                    |
+| `stream`                                                                               | *Optional[bool]*                                                                       | :heavy_minus_sign:                                                                     | N/A                                                                                    |

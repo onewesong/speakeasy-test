@@ -1,0 +1,120 @@
+lockVersion: 2.0.0
+id: 60c43e80-425f-4e2f-9866-9f014112c05a
+management:
+  docChecksum: 67344a6f1e158e0182d3ec22e4554603
+  docVersion: 1.0.0
+  speakeasyVersion: 1.665.0
+  generationVersion: 2.767.2
+  releaseVersion: 0.0.1
+  configChecksum: ff363549609d517e89366cacb5a085f3
+features:
+  python:
+    additionalDependencies: 1.0.0
+    constsAndDefaults: 1.0.5
+    core: 5.23.13
+    defaultEnabledRetries: 0.2.0
+    devContainers: 3.0.0
+    enumUnions: 0.1.0
+    envVarSecurityUsage: 0.3.2
+    flatRequests: 1.0.1
+    globalSecurity: 3.0.4
+    globalSecurityCallbacks: 1.0.0
+    globalSecurityFlattening: 1.0.0
+    globalServerURLs: 3.2.0
+    methodArguments: 1.0.2
+    nullables: 1.0.1
+    responseFormat: 1.0.1
+    retries: 3.0.3
+    sdkHooks: 1.2.0
+generatedFiles:
+  - .devcontainer/README.md
+  - .devcontainer/devcontainer.json
+  - .devcontainer/setup.sh
+  - .gitattributes
+  - .vscode/settings.json
+  - USAGE.md
+  - docs/models/chatcompletionrequest.md
+  - docs/models/chatcompletionrequestmessage.md
+  - docs/models/chatcompletionresponse.md
+  - docs/models/chatcompletionresponsemessage.md
+  - docs/models/choice.md
+  - docs/models/embeddingrequest.md
+  - docs/models/embeddingresponse.md
+  - docs/models/embeddingresponsedata.md
+  - docs/models/imagegenerationrequest.md
+  - docs/models/imagegenerationresponse.md
+  - docs/models/imagegenerationresponsedata.md
+  - docs/models/role.md
+  - docs/models/security.md
+  - docs/models/size.md
+  - docs/models/utils/retryconfig.md
+  - docs/sdks/omniedge/README.md
+  - py.typed
+  - pylintrc
+  - pyproject.toml
+  - scripts/publish.sh
+  - src/omniedge/__init__.py
+  - src/omniedge/_hooks/__init__.py
+  - src/omniedge/_hooks/sdkhooks.py
+  - src/omniedge/_hooks/types.py
+  - src/omniedge/_version.py
+  - src/omniedge/basesdk.py
+  - src/omniedge/errors/__init__.py
+  - src/omniedge/errors/no_response_error.py
+  - src/omniedge/errors/omniedgedefaulterror.py
+  - src/omniedge/errors/omniedgeerror.py
+  - src/omniedge/errors/responsevalidationerror.py
+  - src/omniedge/httpclient.py
+  - src/omniedge/models/__init__.py
+  - src/omniedge/models/chatcompletionrequest.py
+  - src/omniedge/models/chatcompletionresponse.py
+  - src/omniedge/models/embeddingrequest.py
+  - src/omniedge/models/embeddingresponse.py
+  - src/omniedge/models/imagegenerationrequest.py
+  - src/omniedge/models/imagegenerationresponse.py
+  - src/omniedge/models/security.py
+  - src/omniedge/py.typed
+  - src/omniedge/sdk.py
+  - src/omniedge/sdkconfiguration.py
+  - src/omniedge/types/__init__.py
+  - src/omniedge/types/basemodel.py
+  - src/omniedge/utils/__init__.py
+  - src/omniedge/utils/annotations.py
+  - src/omniedge/utils/datetimes.py
+  - src/omniedge/utils/enums.py
+  - src/omniedge/utils/eventstreaming.py
+  - src/omniedge/utils/forms.py
+  - src/omniedge/utils/headers.py
+  - src/omniedge/utils/logger.py
+  - src/omniedge/utils/metadata.py
+  - src/omniedge/utils/queryparams.py
+  - src/omniedge/utils/requestbodies.py
+  - src/omniedge/utils/retries.py
+  - src/omniedge/utils/security.py
+  - src/omniedge/utils/serializers.py
+  - src/omniedge/utils/unmarshal_json_response.py
+  - src/omniedge/utils/url.py
+  - src/omniedge/utils/values.py
+examples:
+  post_/chat/completions:
+    speakeasy-default-post-/chat/completions:
+      requestBody:
+        application/json: {"model": "CTS", "messages": [{}], "temperature": 0.7, "stream": false}
+      responses:
+        "200":
+          application/json: {}
+  post_/embeddings:
+    speakeasy-default-post-/embeddings:
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {}
+  post_/images/generations:
+    speakeasy-default-post-/images/generations:
+      requestBody:
+        application/json: {"size": "1024x1024"}
+      responses:
+        "200":
+          application/json: {}
+examplesVersion: 1.0.2

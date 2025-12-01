@@ -1,0 +1,10 @@
+# Choice
+
+
+## Fields
+
+| Field                                                                                        | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `index`                                                                                      | *Optional[int]*                                                                              | :heavy_minus_sign:                                                                           | N/A                                                                                          |
+| `message`                                                                                    | [Optional[models.ChatCompletionResponseMessage]](../models/chatcompletionresponsemessage.md) | :heavy_minus_sign:                                                                           | N/A                                                                                          |
+| `finish_reason`                                                                              | *Optional[str]*                                                                              | :heavy_minus_sign:                                                                           | N/A                                                                                          |

@@ -1,0 +1,192 @@
+openapi: 3.0.3
+info:
+  title: OpenAI API
+  description: OpenAI Chat / Embedding / Image Generation API documentation (OAS3).
+  version: 1.0.0
+
+servers:
+  - url: https://api.openai.com/v1
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    ChatCompletionRequest:
+      type: object
+      required:
+        - model
+        - messages
+      properties:
+        model:
+          type: string
+          description: 模型名称，例如 gpt-4o、gpt-4o-mini
+        messages:
+          type: array
+          description: 会话消息列表
+          items:
+            type: object
+            properties:
+              role:
+                type: string
+                enum: [system, user, assistant]
+              content:
+                type: string
+        temperature:
+          type: number
+          format: float
+          default: 0.7
+        max_tokens:
+          type: integer
+          nullable: true
+        stream:
+          type: boolean
+          default: false
+
+    ChatCompletionResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        object:
+          type: string
+        created:
+          type: integer
+        model:
+          type: string
+        choices:
+          type: array
+          items:
+            type: object
+            properties:
+              index:
+                type: integer
+              message:
+                type: object
+                properties:
+                  role: 
+                    type: string
+                  content:
+                    type: string
+              finish_reason:
+                type: string
+
+    EmbeddingRequest:
+      type: object
+      properties:
+        model:
+          type: string
+          description: 嵌入模型名称，如 text-embedding-3-small
+        input:
+          type: string
+          description: 输入文本
+
+    EmbeddingResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              embedding:
+                type: array
+                items:
+                  type: number
+        model:
+          type: string
+
+    ImageGenerationRequest:
+      type: object
+      properties:
+        model:
+          type: string
+          description: 图像生成模型，如 gpt-image-1
+        prompt:
+          type: string
+          description: 图像生成提示词
+        size:
+          type: string
+          enum: [256x256, 512x512, 1024x1024]
+          default: 1024x1024
+
+    ImageGenerationResponse:
+      type: object
+      properties:
+        created:
+          type: integer
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              url:
+                type: string
+
+security:
+  - BearerAuth: []
+
+paths:
+
+  /chat/completions:
+    post:
+      summary: Chat 生成接口（Chat Completions）
+      description: 使用 GPT 模型执行对话生成。
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatCompletionRequest'
+      responses:
+        '200':
+          description: 成功返回
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatCompletionResponse'
+
+  /embeddings:
+    post:
+      summary: 嵌入向量生成（Embeddings）
+      description: 将文本转换为向量表示。
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmbeddingRequest'
+      responses:
+        '200':
+          description: 成功返回
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmbeddingResponse'
+
+  /images/generations:
+    post:
+      summary: 图像生成接口（Image Generation）
+      description: 根据提示词生成图片。
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ImageGenerationRequest'
+      responses:
+        '200':
+          description: 成功返回
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ImageGenerationResponse'

@@ -1,0 +1,19 @@
+workflowVersion: 1.0.0
+speakeasyVersion: latest
+sources:
+    OpenAI API:
+        inputs:
+            - location: ../openai.yaml
+        output: .speakeasy/out.openapi.yaml
+        registry:
+            location: registry.speakeasyapi.dev/omniedge/sdk/open-ai-api
+targets:
+    omniedge:
+        target: python
+        source: OpenAI API
+        codeSamples:
+            registry:
+                location: registry.speakeasyapi.dev/omniedge/sdk/open-ai-api-python-code-samples
+            labelOverride:
+                fixedValue: Python (SDK)
+            blocking: false
